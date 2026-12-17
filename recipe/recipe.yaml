@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pyodps
-  version: "0.13.3"
+  version: "0.13.3.1"
 
 package:
   name: ${{ name|lower }}
@@ -10,14 +10,14 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/pyodps-${{ version }}.tar.gz
-  sha256: 45d9e8f8ee7f61cfeb4e315058dc3288297642343fc95c9c427910b322afccee
+  sha256: 68ab5a56a3b344bd04a20b5d012aadad1abaea5868f835714421d03ce27d7a5e
   patches:
     # pyodpswrapper imports the Unix-only pwd module at the top level, so it
     # fails on Windows even for --help
     - 0001-import-pwd-lazily.patch
 
 build:
-  number: 1
+  number: 0
   script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
   python:
     entry_points:
